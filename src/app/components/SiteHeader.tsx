@@ -19,6 +19,7 @@ export default function SiteHeader() {
         <Link href="/#resources">Resources</Link>
         <Link href="/downloads/">Downloads</Link>
         <a href={wikiUrl} target="_blank" rel="noreferrer">Wiki</a>
+        <Link href="https://homeserer.sapsucker-gamut.ts.net">Dashboard</Link>
       </nav>
 
       <Link className="button button-dark header-button" href="/downloads/">
