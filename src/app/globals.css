@@ -116,7 +116,7 @@ a.pill:hover { background: rgba(255,255,255,.1); color: var(--text); }
 .site-header.is-scrolled, .site-header.is-open { background: rgba(10,15,31,.82); backdrop-filter: blur(14px) saturate(140%); border-color: var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 72px; }
 .brand { display: inline-flex; align-items: center; gap: .7rem; font-weight: 800; font-family: var(--font-display), sans-serif; }
-.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--yellow); color: #7a4b00; font-weight: 900; font-size: 1.2rem; box-shadow: inset 0 -4px 0 rgba(0,0,0,.18), 0 3px 0 #a07d00; }
+.brand-mark { display: block; width: 52px; height: 52px; object-fit: contain; }
 .brand:hover .brand-mark { animation: bump .45s var(--ease); }
 @keyframes bump { 40% { transform: translateY(-6px); } }
 .brand-text { display: grid; line-height: 1.1; }
@@ -155,7 +155,7 @@ a.pill:hover { background: rgba(255,255,255,.1); color: var(--text); }
 .hero-bg::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 56px 56px; mask-image: radial-gradient(ellipse at 60% 40%, #000 15%, transparent 70%); }
 .float { position: absolute; display: grid; place-items: center; animation: float 8s ease-in-out infinite; }
 @keyframes float { 50% { translate: 0 -18px; rotate: 6deg; } }
-.float-q { width: 44px; height: 44px; border-radius: 8px; background: var(--yellow); color: #8a5a00; font-weight: 900; font-size: 1.4rem; box-shadow: inset -4px -4px 0 rgba(0,0,0,.18), inset 4px 4px 0 rgba(255,255,255,.35); opacity: .85; }
+.float-q { width: 48px; height: 48px; object-fit: contain; opacity: .9; }
 .float-coin { width: 22px; height: 30px; border-radius: 50%; background: #ffd84a; box-shadow: inset 0 0 0 3px #c98a00; animation: float 8s ease-in-out infinite, spin 2.4s linear infinite; }
 @keyframes spin { to { transform: rotateY(360deg); } }
 .float-star { color: var(--yellow); font-size: 1.4rem; opacity: .7; }
@@ -192,9 +192,11 @@ a.pill:hover { background: rgba(255,255,255,.1); color: var(--text); }
 
 /* Cartridge */
 .cartridge-wrap { display: grid; place-items: center; perspective: 1000px; padding: 2rem; filter: drop-shadow(0 30px 40px rgba(0,0,0,.55)); }
-.cartridge { width: min(300px, 80%); aspect-ratio: 21 / 27; border-radius: 22px; padding: 16px 16px 46px; position: relative; background: linear-gradient(160deg, #3a3a40, #1d1d21); clip-path: polygon(0 0, 80% 0, 100% 10%, 100% 100%, 0 100%); transform: rotateY(-14deg) rotateX(6deg); transition: transform .6s var(--ease); animation: float 7s ease-in-out infinite; }
+.cartridge { width: min(440px, 95%); aspect-ratio: 1.91 / 1; border-radius: 22px; padding: 0; position: relative; background: #17191f; clip-path: polygon(0 0, 93% 0, 100% 12%, 100% 100%, 0 100%); transform: rotateY(-8deg) rotateX(3deg); transition: transform .6s var(--ease); animation: float 7s ease-in-out infinite; }
 .cartridge:hover { transform: rotateY(0) rotateX(0) scale(1.03); }
-.cartridge::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 14px; height: 18px; background: repeating-linear-gradient(90deg, #c9a54a 0 8px, transparent 8px 13px); border-radius: 3px; opacity: .8; }
+.cartridge::after { content: none; }
+.cartridge-banner { width: 100%; height: 100%; object-fit: contain; border-radius: 14px; }
+.tool-banner { display: block; width: 100%; height: auto; aspect-ratio: 3.05 / 1; object-fit: contain; border-radius: 16px; background: transparent; }
 .cartridge-label { position: relative; overflow: hidden; height: 100%; border-radius: 12px; padding: 1.2rem; display: grid; align-content: space-between; background: linear-gradient(160deg, var(--red), #a3121a 60%, #4f0a10); }
 .cartridge-label::after { content: ""; position: absolute; inset: -50%; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.25) 50%, transparent 60%); animation: sweep 4.5s ease-in-out infinite; }
 @keyframes sweep { 0%, 60% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }

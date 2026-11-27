@@ -1,29 +1,9 @@
-const LEVEL = [
-  "............",
-  "............",
-  "...B?B?B....",
-  "............",
-  "....c.c...PP",
-  "GGGGGGGGGGGG",
-];
-const MAP: Record<string, string> = { ".": "e", B: "b", "?": "q", P: "p", c: "c", G: "g" };
+import Image from "next/image";
 
 export default function ToolVisual({ kind }: { kind: "level" | "pipeline" }) {
   if (kind === "level") {
-    let n = 0;
     return (
-      <div className="level-grid" aria-hidden="true">
-        <span className="level-label">COURSE 01 · WORLD 1-1</span>
-        {LEVEL.join("").split("").map((ch, i) => {
-          const type = MAP[ch] ?? "e";
-          const delay = type === "e" ? 0 : n++ * 45;
-          return (
-            <span key={i} className={`tile ${type}`} style={{ animationDelay: `${delay}ms` }}>
-              {type === "q" ? "?" : null}
-            </span>
-          );
-        })}
-      </div>
+      <Image src="/yaz0motobanner-transparent.png" alt="Yaz0moto, the NSMBU Deluxe level editor" width={1466} height={481} className="tool-banner" />
     );
   }
 

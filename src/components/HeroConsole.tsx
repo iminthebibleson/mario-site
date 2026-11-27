@@ -17,16 +17,9 @@ export default function HeroConsole() {
       <SwitchOLED colorway={colorway} />
       <div className="swatches" role="radiogroup" aria-label="Joy-Con colors">
         {options.map((o) => (
-          <button
-            key={o.id}
-            type="button"
-            role="radio"
-            aria-checked={colorway === o.id}
-            className={`swatch swatch-${o.id}`}
-            onClick={() => setColorway(o.id)}
-          >
-            <span className="swatch-chip" aria-hidden="true" />
-            {o.label}
+          <button key={o.id} type="button" role="radio" aria-checked={colorway === o.id}
+            className={`swatch swatch-${o.id}`} onClick={() => setColorway(o.id)}>
+            <span className="swatch-chip" aria-hidden="true" />{o.label}
           </button>
         ))}
       </div>

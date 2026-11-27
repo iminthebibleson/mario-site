@@ -44,7 +44,6 @@ export const site = {
     source: "https://github.com/iminthebibleson/mario-site",
     sweetdx: "https://github.com/jabonchan/sweet-dx",
     yaz0moto: "https://github.com/Steammaker212/Yaz0moto",
-    dashboard: "https://homeserer.sapsucker-gamut.ts.net",
   },
 
   releases: [
@@ -80,6 +79,4 @@ export const nav: NavItem[] = [
   { label: "Downloads", href: "/downloads" },
   { label: "Wiki", href: "/wiki" },
   { label: "Community", href: "/community" },
-  // The dashboard is hosted separately from this site.
-  { label: "Dashboard", href: site.links.dashboard, external: true },
 ];

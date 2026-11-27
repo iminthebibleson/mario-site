@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import HeroConsole from "@/components/HeroConsole";
 import Reveal from "@/components/Reveal";
 import CopyButton from "@/components/CopyButton";
@@ -14,10 +15,9 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-bg" aria-hidden="true">
-          <span className="float float-q" style={{ top: "12%", left: "4%" }}>?</span>
+          <Image src="/QuestionBlock.png" alt="" aria-hidden="true" width={120} height={120} className="float float-q" style={{ top: "3%", right: "3%" }} />
           <span className="float float-coin" style={{ top: "70%", left: "8%", animationDelay: "-2s, 0s" }} />
           <span className="float float-star" style={{ top: "20%", left: "46%", animationDelay: "-4s" }}>✦</span>
-          <span className="float float-q" style={{ bottom: "8%", right: "4%", animationDelay: "-3s" }}>?</span>
         </div>
 
         <div className="container hero-grid">
@@ -91,11 +91,7 @@ export default function Home() {
           <Reveal delay={150}>
             <div className="cartridge-wrap">
               <div className="cartridge">
-                <div className="cartridge-label">
-                  <small>Community mod · {site.version}</small>
-                  <span className="cartridge-title">Steam’s New Super Mario Bros. Deluxe</span>
-                  <small>{site.levelCount} levels · Switch + emulators</small>
-                </div>
+                <Image src="/Banner.png" alt="Steam’s New Super Mario Bros. Deluxe" width={1400} height={732} className="cartridge-banner" />
               </div>
             </div>
           </Reveal>

@@ -47,6 +47,7 @@
   box-shadow: inset 0 0 0 0.25cqw #232327, inset 0 0.5cqw 0.8cqw rgba(255,255,255,.04);
 }
 .screen { position: relative; width: 64cqw; height: 36cqw; border-radius: 0.4cqw; overflow: hidden; background: #000; }
+.screenImage { object-fit: cover; }
 .screen::after {
   content: ""; position: absolute; inset: 0; z-index: 10; pointer-events: none;
   background: linear-gradient(115deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 35%);

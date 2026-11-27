@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/site";
@@ -20,7 +21,7 @@ export default function Header() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="container header-inner">
         <Link href="/" className="brand" onClick={close}>
-          <span className="brand-mark" aria-hidden="true">?</span>
+          <Image src="/logo.png" alt="" width={52} height={52} className="brand-mark" />
           <span className="brand-text">
             <small>Community project</small>
             NSMBU Deluxe Modding

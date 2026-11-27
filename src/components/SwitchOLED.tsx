@@ -1,5 +1,5 @@
 import styles from "./SwitchOLED.module.css";
-import { site } from "@/lib/site";
+import Image from "next/image";
 
 export type Colorway = "white" | "neon" | "red";
 
@@ -8,8 +8,7 @@ export default function SwitchOLED({ colorway = "white" }: { colorway?: Colorway
     <div className={styles.wrap}>
       <div
         className={`${styles.console} ${styles[colorway]}`}
-        role="img"
-        aria-label="Nintendo Switch OLED playing a custom level"
+        aria-label="Nintendo Switch OLED displaying Steam’s New Super Mario Bros. Deluxe"
       >
         {/* Left Joy-Con: minus, stick (top), d-pad buttons (middle), capture (bottom) */}
         <div className={`${styles.joy} ${styles.joyL}`}>
@@ -26,28 +25,7 @@ export default function SwitchOLED({ colorway = "white" }: { colorway?: Colorway
 
         <div className={styles.body}>
           <div className={styles.screen}>
-            <div className={styles.sky} />
-            <span className={`${styles.cloud} ${styles.c1}`} />
-            <span className={`${styles.cloud} ${styles.c2}`} />
-            <span className={`${styles.hill} ${styles.h1}`} />
-            <span className={`${styles.hill} ${styles.h2}`} />
-            <div className={styles.blocks}>
-              <span className={styles.brick} />
-              <span className={styles.qwrap}>
-                <span className={styles.coin} />
-                <span className={styles.qblock}>?</span>
-              </span>
-              <span className={styles.brick} />
-            </div>
-            <span className={styles.pipe} />
-            <span className={styles.player} />
-            <div className={styles.ground} />
-            <div className={styles.hud}>
-              <span>STEAM’S DX</span>
-              <span>WORLD 1-1</span>
-              <span>{site.version.toUpperCase()}</span>
-            </div>
-            <div className={styles.boot}><span>NSMBU DX MODDING</span></div>
+            <Image src="/HeroBanner.png" alt="Steam’s New Super Mario Bros. Deluxe title screen" fill priority className={styles.screenImage} />
           </div>
         </div>
 
