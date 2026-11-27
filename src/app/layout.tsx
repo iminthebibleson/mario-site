@@ -1,38 +1,34 @@
-import type { Metadata } from "next";
-import localFont from "next/font/local"; // 1. Import the real function from Next.js
-import RedWavesBackground from "./components/RedWavesBackground";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { site } from "@/lib/site";
 import "./globals.css";
 
-// 2. Load your custom font (relative path from app/layout.tsx to your public folder)
-const marioFont = localFont({
-  src: "../../public/SuperMario.ttf",
-  variable: "--font-mario",
-  display: "swap",
-});
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Steam's New Super Mario Bros. Deluxe | Modding Community",
-  description:
-    "A community hub for Steam's New Super Mario Bros. Deluxe mod, NSMBU Deluxe tools, creator resources, and game research.",
-  openGraph: {
-    title: "Steam's New Super Mario Bros. Deluxe",
-    description:
-      "Discover the mod, explore community tools, and follow new resources for New Super Mario Bros. U Deluxe.",
-    type: "website",
-  },
+  metadataBase: new URL(site.url),
+  title: { default: `${site.modName} | Modding Community`, template: `%s | ${site.shortName}` },
+  description: site.description,
+  openGraph: { title: `${site.modName} | Modding Community`, description: site.description, url: site.url, type: "website" },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode; // 3. Use standard React children typing
-}) {
+export const viewport: Viewport = { themeColor: "#0a0f1f" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // 4. Apply the font variable here
-    <html lang="en" className={marioFont.variable}>
-      <body className="antialiased">
-        <RedWavesBackground />
-        {children}
+    <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
+      <body>
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <a href="#main" className="skip-link">Skip to content</a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
       </body>
     </html>
   );

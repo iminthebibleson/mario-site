@@ -7,11 +7,11 @@ The community website for New Super Mario Bros. U Deluxe modding and Steam's New
 - **This website's source:** [mario-site repository](https://github.com/iminthebibleson/mario-site)
 - **Yaz0moto:** [level editor repository](https://github.com/Steammaker212/Yaz0moto)
 - **SweetDX:** [custom-code compiler repository](https://github.com/jabonchan/sweet-dx)
-- **Miraheze:** [wiki request page](https://meta.miraheze.org/wiki/Special:RequestWiki)
+- **Wiki:** [NSMBU Deluxe Modding wiki](https://nsmbudxmodding.miraheze.org/wiki/Main_Page) on Miraheze
 - **Downloads and installation:** served on the website at `/downloads/` (current build: vBeta0.50a)
 - **Discord:** [Steam's NSMBU DX Server](https://discord.gg/YVtNsKzYTg) (invite code `YVtNsKzYTg`)
 
-The Miraheze scope, request draft, and starter-page outline are in the [Miraheze setup draft](docs/miraheze-wiki-plan.md). The wiki is planned; its URL will be added after Miraheze approves the request.
+The wiki is live on Miraheze. The scope, request draft, and starter-page outline that were used to set it up are kept in the [Miraheze setup draft](docs/miraheze-wiki-plan.md).
 
 ## Run locally
 
